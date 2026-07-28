@@ -1,0 +1,6 @@
+{
+  "name": "iPhone 17 Pro Giveaway Landing Page",
+  "description": "An official, Apple-inspired premium mobile-first giveaway landing page for the new iPhone 17 Pro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

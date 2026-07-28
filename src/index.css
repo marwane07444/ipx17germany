@@ -1,0 +1,854 @@
+/* ==========================================================================
+   CSS VARIABLES & DESIGN SYSTEM
+   ========================================================================== */
+:root {
+  /* Color Palette */
+  --bg-color: #f5f5f7;
+  --white: #ffffff;
+  --primary: #0071e3;
+  --primary-hover: #0062c5;
+  --text-main: #111111;
+  --text-secondary: #6e6e73;
+  --border-color: #d2d2d7;
+  --placeholder-color: #9c9c9c;
+
+  /* Typography */
+  --font-family: 'Roboto', sans-serif;
+
+  /* Border Radii */
+  --card-radius: 28px;
+  --input-radius: 14px;
+  --button-radius: 16px;
+  --checkbox-radius: 8px;
+
+  /* Soft Apple Shadows */
+  --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+  --button-shadow: 0 12px 25px rgba(0, 113, 227, 0.35);
+  --input-focus-shadow: 0 0 0 4px rgba(0, 113, 227, 0.18);
+}
+
+/* ==========================================================================
+   BASE & RESET
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* ==========================================================================
+   PAGE ANIMATIONS
+   ========================================================================== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   CONTAINER
+   ========================================================================== */
+.main-wrapper {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 8px 16px 48px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (max-width: 580px) {
+  .main-wrapper {
+    width: 100%;
+    padding: 6px 12px 36px 12px;
+  }
+}
+
+.content-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.left-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Desktop 2-Column Layout (1024px and above) */
+@media (min-width: 1024px) {
+  .main-wrapper {
+    max-width: 1120px;
+    padding: 8px 32px 64px 32px;
+  }
+
+  .content-grid {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    margin-top: 12px;
+    margin-bottom: 32px;
+  }
+
+  .left-section {
+    flex: 0 0 530px;
+    max-width: 530px;
+    margin-right: -24px;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .left-section .hero-title {
+    font-size: 28px;
+    line-height: 1.22;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .product-image-container {
+    width: 100%;
+    max-width: 530px;
+    margin: 0;
+    position: relative;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .floating-card {
+    flex: 0 0 340px;
+    max-width: 340px;
+    padding: 20px 18px;
+    margin: 0;
+    margin-top: 84px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+  }
+
+  .floating-card .form-title {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .floating-card .gender-selector {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .floating-card .gender-btn {
+    height: 36px;
+    font-size: 12.5px;
+    border-radius: 8px;
+  }
+
+  .floating-card .input-group {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .floating-card .form-input {
+    height: 36px;
+    font-size: 12.5px;
+    border-radius: 8px;
+    padding: 0 12px;
+  }
+
+  .floating-card .important-notice {
+    font-size: 10.5px;
+    margin-top: 2px;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .floating-card .cta-button {
+    height: 38px;
+    font-size: 13.5px;
+    border-radius: 8px;
+  }
+
+  .disclaimer-text {
+    max-width: 680px;
+  }
+}
+
+/* ==========================================================================
+   HEADER / PAGE TITLE
+   ========================================================================== */
+.page-header {
+  width: 100%;
+  max-width: 836px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   HERO TITLE / HEADLINE
+   ========================================================================== */
+.headline,
+.hero-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 22px;
+  line-height: 1.22;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 0 14px 0;
+  font-weight: 700;
+  color: #000000;
+  width: 100%;
+  white-space: pre-line;
+}
+
+.hero-subtitle {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .headline,
+  .hero-title {
+    font-size: 20px;
+  }
+}
+
+/* ==========================================================================
+   PRODUCT IMAGE
+   ========================================================================== */
+.product-image-container {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 8px; /* Clean 8px gap between image and card */
+  pointer-events: none;
+}
+
+.product-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.1));
+}
+
+/* ==========================================================================
+   FLOATING FORM CARD
+   ========================================================================== */
+.floating-card {
+  width: 100%;
+  background-color: var(--white);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 480px) {
+  .floating-card {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+}
+
+.form-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   GENDER SELECTOR
+   ========================================================================== */
+.gender-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.gender-btn {
+  height: 48px;
+  border: 1.5px solid var(--primary);
+  border-radius: 12px;
+  background-color: var(--white);
+  color: var(--primary);
+  font-family: var(--font-family);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.gender-btn:hover {
+  background-color: rgba(0, 113, 227, 0.04);
+}
+
+.gender-btn.selected {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+/* ==========================================================================
+   INPUT FIELDS
+   ========================================================================== */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.form-input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0 16px;
+  font-family: var(--font-family);
+  font-size: 15px;
+  color: var(--text-main);
+  background-color: var(--white);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: var(--placeholder-color);
+  font-weight: 400;
+}
+
+.form-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+}
+
+.form-input.error {
+  border-color: #ff3b30;
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.15);
+}
+
+.input-field-wrapper {
+  position: relative;
+}
+
+.error-hint {
+  font-size: 11px;
+  color: #ff3b30;
+  margin-top: 3px;
+  margin-left: 4px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   CONSENT CHECKBOX
+   ========================================================================== */
+.consent-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.custom-checkbox {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-color);
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  margin-top: 2px;
+}
+
+.consent-container:hover .custom-checkbox {
+  border-color: var(--primary);
+}
+
+.consent-container.checked .custom-checkbox {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.checkmark-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--white);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.consent-container.checked .checkmark-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.consent-text {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.consent-link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   IMPORTANT NOTICE
+   ========================================================================== */
+.important-notice {
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-main);
+  margin-top: 4px;
+  margin-bottom: 16px;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   CTA BUTTON
+   ========================================================================== */
+.cta-button {
+  width: 100%;
+  height: 52px;
+  border-radius: 12px;
+  background-color: var(--primary);
+  color: var(--white);
+  font-family: var(--font-family);
+  font-size: 17px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 113, 227, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  letter-spacing: 0.02em;
+}
+
+.cta-button:hover {
+  background-color: var(--primary-hover);
+  transform: scale(1.01);
+}
+
+.cta-button:active {
+  transform: scale(0.99);
+}
+
+/* ==========================================================================
+   FOOTER & LEGAL DISCLAIMS
+   ========================================================================== */
+.footer-container {
+  margin-top: 28px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.disclaimer-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  max-width: 460px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.footer-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.footer-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* Floating Captcha Badge */
+.captcha-badge {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+  background-color: #fcfcfc;
+}
+
+.captcha-icon {
+  color: #4285f4;
+  display: flex;
+  align-items: center;
+}
+
+.captcha-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 9px;
+  line-height: 1.1;
+  color: #555555;
+  text-align: left;
+}
+
+.captcha-text strong {
+  font-size: 10px;
+  color: #333333;
+}
+
+/* ==========================================================================
+   SUCCESS MODAL & LEGAL MODALS
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--white);
+  border-radius: var(--card-radius);
+  padding: 36px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  position: relative;
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-icon {
+  width: 64px;
+  height: 64px;
+  background-color: rgba(0, 113, 227, 0.1);
+  color: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.modal-desc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.modal-body-text {
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.modal-close-btn {
+  width: 100%;
+  height: 52px;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--button-radius);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   CLOUDFLARE SECURITY VERIFICATION OVERLAY
+   ========================================================================== */
+.cf-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999999;
+  background-color: #0d0d0d;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  direction: ltr;
+  text-align: left;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.cf-modal-content {
+  width: 100%;
+  max-width: 440px;
+  background-color: #0d0d0d;
+  padding: 10px 0;
+}
+
+.cf-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 22px;
+  line-height: 1.2;
+}
+
+.cf-desc {
+  color: #999999;
+  font-size: 14px;
+  margin-bottom: 35px;
+  line-height: 1.5;
+}
+
+.cf-verification-box {
+  border: 1px solid #313131;
+  background-color: #0d0d0d;
+  border-radius: 3px;
+  padding: 0 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 62px;
+  margin-bottom: 80px;
+}
+
+.cf-box-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cf-status-container {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cf-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(34, 197, 94, 0.2);
+  border-top-color: #22c55e;
+  border-radius: 50%;
+  animation: cfSpin 0.8s linear infinite;
+}
+
+@keyframes cfSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.cf-checkbox {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #404040;
+  border-radius: 3px;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  outline: none;
+  padding: 0;
+}
+
+.cf-checkbox:hover {
+  border-color: #22c55e;
+  background-color: #222222;
+}
+
+.cf-checkbox-checked {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #22c55e;
+  border-radius: 3px;
+  background-color: #22c55e;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cfPop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes cfPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.cf-status-text {
+  font-size: 14px;
+  color: #b3b3b3;
+  font-weight: 400;
+  user-select: none;
+}
+
+.cf-box-right {
+  display: flex;
+  align-items: center;
+}
+
+.cf-cloudflare-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 8px;
+  color: #999999;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.cf-brand-logo {
+  height: 22px;
+  object-fit: contain;
+  margin-bottom: 2px;
+}
+
+.cf-footer-info {
+  border-top: 1px solid #222222;
+  padding-top: 20px;
+  font-size: 12px;
+  color: #666666;
+  line-height: 1.8;
+}
+
+.cf-footer-info span {
+  color: #999999;
+}
+
+.cf-footer-info a {
+  color: #2f80ed;
+  text-decoration: none;
+}
+
+.cf-footer-info a:hover {
+  text-decoration: underline;
+}
+
+.fade-in {
+  animation: cfFadeIn 0.3s ease-out forwards;
+}
+
+@keyframes cfFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
